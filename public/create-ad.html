@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulPet — Новое объявление</title>
+    <link rel="icon" href="/images/logo.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <a href="catalog.html" class="logo">SoulPet</a>
+        
+        <div class="header-pill">
+            <nav class="main-nav">
+                <a href="catalog.html" class="nav-link">Каталог</a>
+                <a href="messages.html" class="nav-link">Сообщения</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+                <button class="btn-create" onclick="location.href='create-ad.html'">+ Разместить объявление</button>
+            </nav>
+
+            <a href="owner-edit.html" class="user-profile" title="Данные владельца">
+                <span class="user-avatar" id="header-user-avatar"></span>
+                <span class="user-name" id="header-user-name">Пользователь</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Новое объявление</h1>
+
+        <div class="create-layout">
+            <section class="create-form">
+                <h2>О питомце <span style="font-size:12px;color:#7a6b66;float:right;">* Обязательные поля</span></h2>
+
+                <div class="form-grid">
+                    <div><label>Вид питомца *</label><select id="ad-species"><option>Кошка</option><option>Собака</option></select></div>
+                    <div><label>Порода *</label><input type="text" id="ad-breed" placeholder="Например: Шотландская"></div>
+                    <div><label>Имя *</label><input type="text" id="ad-name" placeholder="Кличка"></div>
+                    <div><label>Возраст *</label><input type="text" id="ad-age" placeholder="4 месяца или 2 года"></div>
+                    <div><label>Пол *</label><select id="ad-gender"><option>Мальчик</option><option>Девочка</option></select></div>
+                    <div><label>Город *</label><input type="text" id="ad-city" placeholder="Москва"></div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-bottom:15px;">
+                    <div><label style="font-size:12px;color:#7a6b66;">Цена, ₽ *</label><input type="number" id="ad-price" value="0"></div>
+                    <div><label style="font-size:12px;color:#7a6b66;">Размер</label><select id="ad-size"><option>Небольшой</option><option>Средний</option><option>Крупный</option></select></div>
+                    <div><label style="font-size:12px;color:#7a6b66;">Окрас</label><input type="text" id="ad-color" placeholder="Рыжий"></div>
+                </div>
+
+                <div style="margin-bottom:15px;">
+                    <label style="font-size:12px;color:#7a6b66;">Тип объявления *</label>
+                    <div class="type-buttons" id="ad-type-buttons">
+                        <button class="active" data-type="sell">Продам</button>
+                        <button data-type="give">Отдам</button>
+                    </div>
+                </div>
+
+                <div class="description-block">
+                    <label style="font-size:12px;color:#7a6b66;">Описание *</label>
+                    <textarea id="ad-description" placeholder="Расскажите о питомце..."></textarea>
+                </div>
+
+                <div class="photos-block">
+                    <div class="photos-header">
+                        <label>Фотографии</label>
+                        <span class="photos-count" id="photos-label">0 из 10 · JPG, PNG до 10 МБ</span>
+                    </div>
+                    <input type="file" id="ad-photos" accept="image/*" multiple style="display:none;">
+                    <div class="photo-grid" id="photo-grid"></div>
+                </div>
+
+                <div class="health-block">
+                    <label class="health-title">Здоровье и документы</label>
+                    <div class="health-options">
+                        <label><input type="checkbox" id="ad-vaccinated" checked> Прививки</label>
+                        <label><input type="checkbox" id="ad-vet-passport" checked> Ветпаспорт</label>
+                        <label><input type="checkbox" id="ad-pedigree"> Родословная</label>
+                        <span class="health-hint">Документы можно показать при встрече</span>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="preview-sidebar">
+                <div class="preview-card" style="margin-bottom: 20px;">
+                    <h3 style="font-size:14px;color:#3C3533;margin-bottom:15px;">Так увидят ваше объявление</h3>
+                    <div class="preview-pet">
+                        <img src="images/place.png" id="preview-photo" alt="Фото питомца">
+                        <div class="preview-pet-header">
+                            <span id="preview-name">Имя питомца</span>
+                            <span id="preview-price">В добрые руки</span>
+                        </div>
+                        <p id="preview-breed">Порода</p>
+                        <p class="preview-details"><span id="preview-age">Возраст</span> · <span id="preview-gender">Пол</span> · <span id="preview-city">Город</span></p>
+                    </div>
+                        <div style="width:100%; background:#E7DDD7; border: 1px solid #b3a6a1; color:#4a3b36; padding:10px; border-radius:8px; font-size:13px; margin-top:10px; text-align: center; cursor: default; user-select: none;">Открыть</div>                
+                </div>
+                <div class="preview-actions">
+                    <button class="btn-publish" id="btn-publish">Опубликовать объявление</button>
+                    <button class="btn-draft" id="btn-clear" style="color: #a33;">Очистить форму</button>
+                    <p class="draft-note" style="text-align: center; font-size: 11px; color: #E7DDD7; margin-top: 10px;">Пожалуйста, проверьте данные перед публикацией</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="js/win.js"></script>
+    <script src="js/header.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/create-ad.js"></script>
+</body>
+</html>

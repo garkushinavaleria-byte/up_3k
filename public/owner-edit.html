@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulPet — Данные владельца</title>
+    <link rel="icon" href="/images/logo.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <a href="catalog.html" class="logo">SoulPet</a>
+        
+        <div class="header-pill">
+            <nav class="main-nav">
+                <a href="catalog.html" class="nav-link">Каталог</a>
+                <a href="messages.html" class="nav-link">Сообщения</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+                <button class="btn-create" onclick="location.href='create-ad.html'">+ Разместить объявление</button>
+            </nav>
+
+            <a href="owner-edit.html" class="user-profile" title="Данные владельца">
+                <span class="user-avatar" id="header-user-avatar"></span>
+                <span class="user-name" id="header-user-name">Пользователь</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container" style="max-width: 800px; margin-top: 40px;">
+        <h1 style="margin-bottom: 30px;">Мои данные</h1>
+
+        <div class="auth-card" style="width: 100%; max-width: 100%;">
+            <p style="font-size: 13px; color: #7a6b66; margin-bottom: 25px; text-align: left;">
+                Эти данные будут отображаться в ваших объявлениях и профиле питомца.
+            </p>
+
+            <form id="owner-form">
+                <div class="input-group">
+                    <label>Имя и фамилия *</label>
+                    <input type="text" name="name" id="owner-input-name" placeholder="Иван Иванов" required>
+                </div>
+                
+                <div class="input-group">
+                    <label>Город *</label>
+                    <input type="text" name="city" id="owner-input-city" placeholder="Москва" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Телефон</label>
+                    <input type="tel" name="phone" id="owner-input-phone" placeholder="+7 (916) 123-45-67">
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" name="email" id="owner-input-email" placeholder="example@mail.ru">
+                </div>
+
+                <div class="input-group">
+                    <label>Ссылка на аватар (URL)</label>
+                    <input type="url" name="avatar_url" id="owner-input-avatar" placeholder="https://...">
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button type="button" onclick="location.href='profile.html'" style="background: #fff; color: #4a3b36; border: 1px solid #b3a6a1; flex: 1;">Отмена</button>
+                    <button type="submit" style="background: #8c7b76; color: #fff; flex: 1;">Сохранить данные</button>
+                </div>
+                
+                <p id="save-status" style="font-size: 13px; text-align: center; margin-top: 15px; color: #4a7a3a;"></p>
+
+                <div style="text-align: center; margin-top: 25px;">
+                    <button id="btn-logout" onclick="localStorage.removeItem('user'); window.location.href='login.html';">Выйти</button>
+                </div>                
+                <p id="save-status" style="font-size: 13px; text-align: center; margin-top: 15px; color: #4a7a3a;"></p>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/header.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/create-ad.js"></script>
+    <script src="js/owner-edit.js"></script>    
+    <script src="js/win.js"></script>
+
+</body>
+</html>

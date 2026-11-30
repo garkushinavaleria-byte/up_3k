@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulPet — Сообщения</title>
+    <link rel="icon" href="/images/logo.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <a href="catalog.html" class="logo">SoulPet</a>
+        <div class="header-pill">
+            <nav class="main-nav">
+                <a href="catalog.html" class="nav-link">Каталог</a>
+                <a href="messages.html" class="nav-link active">Сообщения</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+                <button class="btn-create" onclick="location.href='create-ad.html'">+ Разместить объявление</button>
+            </nav>
+            <a href="owner-edit.html" class="user-profile">
+                <span class="user-avatar" id="header-user-avatar"></span>
+                <span class="user-name" id="header-user-name">Пользователь</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="messages-layout">
+        <div class="messages-content">
+            <aside class="chat-list">
+                <input type="text" class="search" placeholder="Поиск по сообщениям" id="chat-search">
+                <div id="chat-items"></div>
+            </aside>
+
+            <section class="chat-window">
+                <div class="chat-empty" id="chat-empty">
+                    <img src="images/logo.png" alt="SoulPet">
+                    <p>Выберите чат, чтобы начать общение</p>
+                </div>
+
+                <div class="chat-active" id="chat-active" style="display:none;">
+                    <div class="chat-active-header">
+                        <div class="avatar"></div>
+                        <div>
+                            <div class="chat-name" id="active-chat-name"></div>
+                            <div class="chat-status">Онлайн</div>
+                        </div>
+                        <div class="chat-more">⋮</div>
+                    </div>
+
+                    <div class="chat-pet-context" id="chat-pet-context" style="display:none;">
+                        <div class="pet-info-small">
+                            <img src="images/place.png" id="chat-pet-img" alt="">
+                            <div>
+                                <strong id="chat-pet-name"></strong>
+                                <span id="chat-pet-age"></span>
+                            </div>
+                        </div>
+                        <button class="btn-open-pet" id="chat-pet-link">Открыть</button>
+                    </div>
+
+                    <div class="chat-date-divider" id="chat-date-divider" style="display:none;">Сегодня</div>
+
+                    <div class="chat-messages" id="chat-messages"></div>
+
+                    <div class="chat-input">
+                        <input type="file" id="chat-file-input" style="display:none;">
+                        <button class="btn-attach" id="btn-attach-file">📎</button>
+                        <input type="text" id="msg-input" placeholder="Напишите сообщение...">
+                        <button id="btn-send-msg">Отправить</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/win.js"></script>
+    <script src="js/header.js"></script>
+    <script src="js/messages.js"></script>
+</body>
+</html>

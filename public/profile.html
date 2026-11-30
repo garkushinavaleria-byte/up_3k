@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulPet — Профиль питомца</title>
+    <link rel="icon" href="/images/logo.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <a href="catalog.html" class="logo">SoulPet</a>
+        
+        <div class="header-pill">
+            <nav class="main-nav">
+                <a href="catalog.html" class="nav-link">Каталог</a>
+                <a href="messages.html" class="nav-link">Сообщения</a>
+                <a href="profile.html" class="nav-link active">Профиль</a>
+                <button class="btn-create" onclick="location.href='create-ad.html'">+ Разместить объявление</button>
+            </nav>
+
+            <a href="owner-edit.html" class="user-profile" title="Данные владельца">
+                <span class="user-avatar" id="header-user-avatar"></span>
+                <span class="user-name" id="header-user-name">Пользователь</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 style="margin-bottom: 25px;">Профиль питомца</h1>
+
+        <div class="profile-layout">
+            <section class="pet-card-main">
+                <div class="pet-gallery">
+                    <div class="pet-gallery-main">
+                        <img src="images/place.png" id="pet-main-photo" alt="Фото">
+                        <span class="photo-counter" id="photo-counter">1/1</span>
+                    </div>
+                    <div class="pet-gallery-thumbs" id="pet-thumbs"></div>
+                </div>
+
+                <div class="pet-details">
+                    <div class="pet-title-row">
+                        <h2 id="pet-name">Загрузка...</h2>
+                        <span class="price" id="pet-price"></span>
+                    </div>
+                    <p class="pet-subtitle">
+                        <span id="pet-breed">—</span> · <span id="pet-city">—</span>
+                    </p>
+                    
+                    <div class="pet-badge" id="pet-badge" style="display:none;">✓ Ищет добрый дом</div>
+
+                    <div class="pet-specs">
+                        <div class="spec-item"><span class="spec-label">Возраст</span><span class="spec-value" id="pet-age">—</span></div>
+                        <div class="spec-item"><span class="spec-label">Пол</span><span class="spec-value" id="pet-gender">—</span></div>
+                        <div class="spec-item"><span class="spec-label">Размер</span><span class="spec-value" id="pet-size">—</span></div>
+                        <div class="spec-item"><span class="spec-label">Вид</span><span class="spec-value" id="pet-species">—</span></div>
+                        <div class="spec-item"><span class="spec-label">Окрас</span><span class="spec-value" id="pet-color">—</span></div>
+                        <div class="spec-item"><span class="spec-label">Порода</span><span class="spec-value" id="pet-breed2">—</span></div>
+                    </div>
+
+                    <div class="pet-about">
+                        <h3>О питомце</h3>
+                        <p id="pet-description">—</p>
+                    </div>
+
+                    <div class="pet-tags" id="pet-tags"></div>
+                </div>
+            </section>
+
+            <aside class="owner-card-side">
+                <div class="owner-header">
+                    <div class="avatar" id="owner-avatar"></div>
+                    <div class="owner-info">
+                        <p class="owner-name" id="owner-name">Имя Фамилия</p>
+                        <p class="owner-subtitle">Владелец · <span id="owner-city">—</span></p>
+                        <p class="owner-rating" id="owner-rating">★ Нет отзывов</p>
+                    </div>
+                </div>
+
+                <div class="owner-contacts">
+                    <h4>Контакты</h4>
+                    <p class="phone" id="owner-phone">—</p>
+                    <p class="email" id="owner-email">—</p>
+                </div>
+
+                <button class="btn-contact" id="btn-contact-owner" style="width: 100%; margin-bottom: 12px;">Написать владельцу</button>
+                
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
+                    <button id="btn-share" style="width: 100%; background: #E7DDD7; color: #4a3b36; border: 1px solid #b3a6a1; padding: 12px; border-radius: 12px; cursor: pointer; font-size: 14px;">↗ Поделиться</button>
+                </div>
+                
+                <p class="owner-note">Знакомьтесь лично. Не переводите предоплату до встречи с питомцем.</p>
+            </aside> 
+        </div>
+
+        <section class="reviews-section">
+            <div class="reviews-layout">
+                <div class="reviews-list-wrapper" style="min-height: 200px;"> 
+                    <h2>Отзывы о владельце</h2>
+                    <div id="reviews-container"></div>
+                </div>
+                <div class="review-form-wrapper">
+                    <div class="review-form-header">
+                        <h3>Оставить отзыв</h3>
+                        <div class="stars-input" id="stars-input"></div>
+                    </div>
+                    
+                    <textarea id="review-text" placeholder="Расскажите, как прошло знакомство"></textarea>
+                    
+                    <div class="review-form-footer">
+                        <button class="btn-primary" id="btn-send-review">Отправить отзыв</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="other-pets-section">
+            <h2>Ещё у этого владельца</h2>
+            <div id="other-pets-list"></div>
+        </section>
+    </main>
+
+    <script src="js/header.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/win.js"></script>
+</body>
+</html>

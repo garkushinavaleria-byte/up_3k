@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulPet — Админ-панель</title>
+    <link rel="icon" href="/images/logo.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <a href="catalog.html" class="logo">SoulPet</a>
+        <div class="header-pill">
+            <nav class="main-nav">
+                <a href="catalog.html" class="nav-link">Каталог</a>
+                <a href="messages.html" class="nav-link">Сообщения</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+                <button class="btn-create" onclick="location.href='create-ad.html'">+ Разместить объявление</button>
+            </nav>
+            <a href="owner-edit.html" class="user-profile">
+                <span class="user-avatar" id="header-user-avatar"></span>
+                <span class="user-name" id="header-user-name">Пользователь</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Управление объявлениями</h1>
+        <div id="admin-loading" style="color:#695E5B; margin-top:20px;">Загрузка данных...</div>
+        
+        <table class="admin-table" id="admin-table" style="display: none;">
+            <thead>
+                <tr>
+                    <th>Фото</th>
+                    <th>Имя / Порода</th>
+                    <th>Город</th>
+                    <th>Цена</th>
+                    <th>ID Владельца</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody id="admin-tbody"></tbody>
+        </table>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            
+            if (!user || user.role !== 'admin') {
+                showToast('Доступ запрещен. Вы не администратор.');
+                setTimeout(() => location.href = 'catalog.html', 1500);
+                return;
+            }
+
+            const tbody = document.getElementById('admin-tbody');
+            const table = document.getElementById('admin-table');
+            const loading = document.getElementById('admin-loading');
+
+            async function loadPets() {
+                loading.style.display = 'block';
+                table.style.display = 'none';
+                try {
+                    const res = await fetch('/api/pets');
+                    const pets = await res.json();
+                    
+                    loading.style.display = 'none';
+                    table.style.display = 'table';
+
+                    if (!pets.length) {
+                        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Объявлений нет</td></tr>';
+                        return;
+                    }
+
+                    tbody.innerHTML = pets.map(p => {
+                        let imgSrc = 'images/place.png';
+                        
+                        if (p.photos && p.photos.length > 0 && p.photos[0] && !p.photos[0].includes('unsplash')) {
+                            imgSrc = p.photos[0];
+                        } else if (p.main_photo && !p.main_photo.includes('unsplash')) {
+                            imgSrc = p.main_photo;
+                        } else if (p.photo && !p.photo.includes('unsplash')) {
+                            imgSrc = p.photo;
+                        } else if (p.id < 37) {
+                            if (p.species && p.species.toLowerCase().includes('кошка')) {
+                                imgSrc = `images/cat${Math.floor(Math.random() * 3) + 1}.jpg`;
+                            } else if (p.species && p.species.toLowerCase().includes('собака')) {
+                                imgSrc = `images/dog${Math.floor(Math.random() * 3) + 1}.jpg`;
+                            }
+                        }
+
+                        return `
+                            <tr>
+                                <td>
+                                    <img src="${imgSrc}" 
+                                         onerror="this.src='images/place.png'" 
+                                         style="object-fit: cover;">
+                                </td>
+                                <td><strong>${p.name}</strong><br><small>${p.breed || '—'}</small></td>
+                                <td>${p.city || '—'}</td>
+                                <td>${p.price > 0 ? p.price + ' ₽' : 'Даром'}</td>
+                                <td>${p.owner_id}</td>
+                                <td>
+                                    <button class="btn-sm btn-edit" onclick="editPet(${p.id})">✎ Ред.</button>
+                                    <button class="btn-sm btn-delete" onclick="deletePet(${p.id})">✕ Удал.</button>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                } catch (e) {
+                    loading.innerText = 'Ошибка загрузки данных';
+                    console.error(e);
+                }
+            }
+
+            window.deletePet = async (id) => {
+                const isConfirmed = await confirm('Удалить объявление?');
+                if (!isConfirmed) return;
+                try {
+                    const res = await fetch(`/api/pets/${id}?userId=${user.id}`, { method: 'DELETE' });
+                    if (res.ok) {
+                        showToast('Объявление удалено');
+                        loadPets();
+                    } else {
+                        showToast('Ошибка удаления');
+                    }
+                } catch (e) { showToast('Сервер недоступен'); }
+            };
+
+            window.editPet = async (id) => {
+                try {
+                    const res = await fetch(`/api/pets/${id}`);
+                    const pet = await res.json();
+                    
+                    const name = await prompt('Имя питомца:', pet.name);
+                    if (name === null) return;
+                    
+                    const breed = await prompt('Порода:', pet.breed || '');
+                    if (breed === null) return;
+                    
+                    const city = await prompt('Город:', pet.city || '');
+                    if (city === null) return;
+                    
+                    const price = await prompt('Цена (0 для "даром"):', pet.price || 0);
+                    if (price === null) return;
+                    
+                    const description = await prompt('Описание:', pet.description || '');
+                    if (description === null) return;
+
+                    const updRes = await fetch(`/api/pets/${id}?userId=${user.id}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, breed, city, price: +price, description })
+                    });
+
+                    if (updRes.ok) {
+                        showToast('Объявление обновлено');
+                        loadPets();
+                    } else {
+                        const err = await updRes.json();
+                        showToast('Ошибка: ' + (err.error || 'Неизвестно'));
+                    }
+                } catch (e) { showToast('Ошибка соединения'); }
+            };
+
+            loadPets();
+        });
+    </script>
+    <script src="js/win.js"></script>
+    <script src="js/header.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>SoulPet — Вход</title>
+    <link rel="icon" href="/images/logo.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-login">
+    <div class="auth-page">
+    <main class="auth-card">
+        <div class="bg-animals">
+            <img src="images/dog2.png" class="dog-top">
+            <img src="images/cat1.png" class="cat-right">
+            <img src="images/cat2.png" class="cat-left">
+            <img src="images/dog1.png" class="dog-right">
+            <img src="images/paws.png" class="paws">
+        </div>
+            
+            <h1>Вход</h1>
+            <div id="error-box" style="color: #a33; font-size: 13px; margin-bottom: 15px; display: none;"></div>
+            
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="login-email" placeholder="email">
+            </div>
+            <div class="input-group">
+                <label>Пароль</label>
+                <input type="password" id="login-password" placeholder="пароль">
+            </div>
+            
+            <button type="button" id="btn-login" style="width:100%;">Войти</button>
+            <p class="auth-link">Нет аккаунта? <a href="index.html">Зарегистрироваться</a></p>
+        </main>
+    </div>
+        <script>
+        document.getElementById('btn-login').addEventListener('click', async () => {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+            const err = document.getElementById('error-box');
+
+            if (!email || !password) {
+                err.style.display = 'block';
+                err.innerText = 'Заполните все поля';
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    localStorage.setItem('user', JSON.stringify(data));
+                    window.location.href = 'catalog.html';
+                } else {
+                    err.style.display = 'block';
+                    err.innerText = data.error;
+                }
+            } catch (e) {
+                err.style.display = 'block';
+                err.innerText = 'Ошибка сервера';
+            }
+        });
+    </script>
+    <script src="js/win.js"></script>
+</body>
+</html>

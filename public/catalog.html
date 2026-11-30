@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulPet — Каталог</title>
+    <link rel="icon" href="/images/logo.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <a href="catalog.html" class="logo">SoulPet</a>
+        
+        <div class="header-pill">
+            <nav class="main-nav">
+                <a href="catalog.html" class="nav-link active">Каталог</a>
+                <a href="messages.html" class="nav-link">Сообщения</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+                <button class="btn-create" onclick="location.href='create-ad.html'">+ Разместить объявление</button>
+            </nav>
+
+            <a href="owner-edit.html" class="user-profile" title="Данные владельца">
+                <span class="user-avatar" id="header-user-avatar"></span>
+                <span class="user-name" id="header-user-name">Пользователь</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Ваш друг уже рядом</h1>
+
+                   <section class="filters">
+            <div class="filters-header">
+                <h3>Фильтры</h3>
+                <button class="btn-reset" id="btn-reset-filters">Сбросить</button>
+            </div>
+
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Вид питомца</label>
+                    <select id="filter-species">
+                        <option value="">Все питомцы</option>
+                        <option>Кошка</option>
+                        <option>Собака</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Порода</label>
+                    <select id="filter-breed">
+                        <option value="">Любая порода</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Возраст</label>
+                    <select id="filter-age">
+                        <option value="">Любой возраст</option>
+                        <option>До 1 года</option>
+                        <option>1–3 года</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Пол</label>
+                    <select id="filter-gender">
+                        <option value="">Любой</option>
+                        <option>Мальчик</option>
+                        <option>Девочка</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Размер</label>
+                    <select id="filter-size">
+                        <option value="">Любой размер</option>
+                        <option>Небольшой</option>
+                        <option>Средний</option>
+                        <option>Крупный</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Город</label>
+                    <select id="filter-city">
+                        <option value="">Все города</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-row second-row">
+                <div class="filter-group price-group">
+                    <label>Цена, ₽</label>
+                    <div class="price-inputs">
+                        <input type="number" id="filter-price-min" placeholder="От 0">
+                        <input type="number" id="filter-price-max" placeholder="До 100 000">
+                    </div>
+                </div>
+                
+                <div class="filter-group type-group">
+                    <label>Тип объявления</label>
+                    <div class="type-toggle" id="type-toggle">
+                        <button class="active" data-type="all">Все</button>
+                        <button data-type="give">Отдам</button>
+                        <button data-type="sell">Продам</button>
+                    </div>
+                </div>
+
+                <div class="filter-group vet-group">
+                    <label><input type="checkbox" id="filter-vet"> С ветпаспортом</label>
+                </div>
+
+                <!-- Кнопки справа -->
+                <div class="filter-actions">
+                    <button class="btn-reset" id="btn-reset-filters-bottom" style="display: none;">Сбросить</button>
+                    <button class="btn-search" id="btn-apply-filters">Показать <span id="pets-count-filter">0</span> питомцев</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Поиск с вашей картинкой -->
+        <div class="search-wrapper">
+            <img src="images/search.png" alt="Поиск" class="search-icon">
+            <input type="text" class="search-main" id="search-main" placeholder="Найти породу или питомца">
+        </div>
+
+        <h3 style="margin-bottom:15px;font-size:16px;">Найдено питомцев: <span id="pets-count">0</span></h3>
+
+        <section class="pets-grid" id="pets-grid">
+            <!-- сюда JS рендерит карточки -->
+        </section>
+    </main>
+
+    <script src="js/win.js"></script>
+    <script src="js/header.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

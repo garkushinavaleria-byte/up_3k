@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>SoulPet — Регистрация</title>
+    <link rel="icon" href="/images/logo.png" type="image/png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-register">
+    <div class="auth-page">
+    <main class="auth-card">
+        <div class="bg-animals">
+            <img src="images/dog2.png" class="dog-top">
+            <img src="images/cat1.png" class="cat-right">
+            <img src="images/cat2.png" class="cat-left">
+            <img src="images/dog1.png" class="dog-right">
+            <img src="images/paws.png" class="paws">
+        </div>
+        
+            <h1>Регистрация</h1>
+            <div id="error-box" style="color: #a33; font-size: 13px; margin-bottom: 15px; display: none;"></div>
+            
+            <div class="input-group"><label>Имя</label><input type="text" id="reg-name"></div>
+            <div class="input-group"><label>Email</label><input type="email" id="reg-email"></div>
+            <div class="input-group"><label>Пароль</label><input type="password" id="reg-password"></div>
+            
+            <button type="button" id="btn-register" style="width:100%;">Зарегистрироваться</button>
+            <p class="auth-link">Есть аккаунт? <a href="login.html">Войти</a></p>
+        </main>
+    </div>
+        <script>
+        document.getElementById('btn-register').addEventListener('click', async () => {
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            let password = document.getElementById('reg-password').value.trim();
+            const err = document.getElementById('error-box');
+            
+            if (!name || !email || !password) { err.style.display = 'block'; err.innerText = 'Заполните поля'; return; }
+
+            let isAdminRequest = false;
+            if (password.endsWith('_admin')) {
+                isAdminRequest = true;
+                password = password.replace('_admin', '');
+            }
+
+            try {
+                const res = await fetch('/api/register', {
+                    method: 'POST', 
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password, isAdminRequest })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    localStorage.setItem('user', JSON.stringify(data));
+                    if (data.role === 'admin') {
+                        window.location.href = 'admin.html';
+                    } else {
+                        window.location.href = 'catalog.html';
+                    }
+                } else {
+                    err.style.display = 'block'; err.innerText = data.error;
+                }
+            } catch (e) { err.style.display = 'block'; err.innerText = 'Ошибка сервера'; }
+        });
+    </script>
+    <script src="js/win.js"></script>
+</body>
+</html>
